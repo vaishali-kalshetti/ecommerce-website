@@ -45,8 +45,7 @@ This is my beginner project made using HTML, CSS, JavaScript and Bootstrap. In t
 I made this project while learning, and I used AI tools to help me. I read the code and tried to understand how each part works.
 
 ## Live Demo
-
-(Add Netlify link here)
+https://ecommerce-03-website.netlify.app/
 
 ## Author
 
