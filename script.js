@@ -9,17 +9,26 @@ var cartCount = document.getElementById("cartCount");
 var cartItems = document.getElementById("cartItems");
 var cartTotal = document.getElementById("cartTotal");
 var checkoutBtn = document.getElementById("checkoutBtn");
+var toastMessage = document.getElementById("toastMessage");
+var cartToast = new bootstrap.Toast(document.getElementById("cartToast"), { delay: 2000 });
+
+// Shows a small green popup at the bottom of the screen for 2 seconds
+function showToast(text) {
+  toastMessage.innerText = text;
+  cartToast.show();
+}
 
 var allProducts = [];
 
-// The API gives prices in US dollars, so we convert them to Indian rupees.
-// You can change this number to the current rate.
-var USD_TO_INR = 88;
+// The API gives prices in US dollars. Converting at the real rate made
+// prices too high for an Indian shop, so we use a smaller multiplier.
+// Change this number to make all prices higher or lower.
+var PRICE_MULTIPLIER = 25;
 
-// Converts a dollar price to rupees, e.g. 10 becomes "₹880"
+// Converts an API price to rupees ending in 9, e.g. 7.95 becomes "₹199"
 function formatPrice(dollars) {
-  var rupees = dollars * USD_TO_INR;
-  return "₹" + rupees.toLocaleString("en-IN", { maximumFractionDigits: 0 });
+  var rupees = Math.ceil((dollars * PRICE_MULTIPLIER) / 10) * 10 - 1;
+  return "₹" + rupees.toLocaleString("en-IN");
 }
 
 // The cart is saved in the browser using localStorage
@@ -33,11 +42,24 @@ async function loadProducts() {
   try {
     var response = await fetch("https://fakestoreapi.com/products");
     allProducts = await response.json();
+    fixCategories();
     message.innerText = "";
     fillCategories();
     showProducts(allProducts);
   } catch (error) {
     message.innerText = "Could not load products. Please check your internet.";
+  }
+}
+
+
+// The API puts a backpack in "men's clothing", so it showed up with the shirts.
+// Move any backpack into its own "bags" category.
+function fixCategories() {
+  for (var i = 0; i < allProducts.length; i++) {
+    var title = allProducts[i].title.toLowerCase();
+    if (title.indexOf("backpack") != -1) {
+      allProducts[i].category = "bags";
+    }
   }
 }
 
@@ -119,6 +141,7 @@ function addToCart(id) {
     if (cart[i].id == id) {
       cart[i].qty = cart[i].qty + 1;
       saveCart();
+      showToast("Added one more. Quantity: " + cart[i].qty);
       return;
     }
   }
@@ -133,6 +156,7 @@ function addToCart(id) {
         image: allProducts[j].image,
         qty: 1
       });
+      showToast("Added to cart");
       break;
     }
   }
