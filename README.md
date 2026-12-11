@@ -4,10 +4,11 @@ This is my beginner project made using HTML, CSS, JavaScript and Bootstrap. In t
 
 ## Features
 
-- Shows products with image and price (in Indian rupees)
+- Shows products with image and affordable prices in Indian rupees (like ₹199, ₹559)
 - Search products by name
-- Filter products by category
+- Filter products by category (backpacks moved to their own "bags" category)
 - Add to cart, increase or decrease quantity, remove item
+- A small popup message when a product is added to the cart (Bootstrap Toast)
 - Cart total and item count
 - Cart is saved in the browser, so it stays after refreshing the page
 - Demo checkout (no real payment)
@@ -39,13 +40,15 @@ This is my beginner project made using HTML, CSS, JavaScript and Bootstrap. In t
 - How to show data on the page using JavaScript
 - How to make search and filter
 - How to make a cart using localStorage
+- How to fix wrong data from an API (the API put a backpack in "men's clothing", so I moved it to a "bags" category in my code)
+- How to show user feedback with a Bootstrap Toast popup
 
 ## Note
 
 I made this project while learning, and I used AI tools to help me. I read the code and tried to understand how each part works.
 
 ## Live Demo
-https://ecommerce-03-website.netlify.app/
+[ecommerce-03-website.netlify.app](https://ecommerce-03-website.netlify.app/)
 
 ## Author
 
